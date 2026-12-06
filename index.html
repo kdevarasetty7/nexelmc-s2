@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexelMC Season 2 – Ranked BedWars Community</title>
+<meta name="description" content="NexelMC Season 2: ranked BedWars, fair matches and a community that plays together.">
+<meta name="theme-color" content="#1a0509">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a0509; --panel:#26090f; --line:#4a1620; --text:#f6e9ea; --muted:#b99aa0;
+  --crimson:#dc143c; --crimson-deep:#9b0f2a; --gold:#f2c14e;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(26,5,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.brand{font:900 1.5rem var(--display);letter-spacing:.04em;margin-right:auto}
+.brand b{color:var(--crimson)}
+nav a.link{color:var(--muted);font-weight:500;font-size:.95rem}
+nav a.link:hover{color:var(--text)}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:6px;font-weight:700;border:2px solid var(--crimson);transition:background .15s,color .15s}
+.btn.solid{background:var(--crimson)}
+.btn.solid:hover{background:var(--crimson-deep);border-color:var(--crimson-deep)}
+.btn.ghost:hover{background:var(--crimson)}
+@media(max-width:760px){nav a.link{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:5rem 0 4rem;background:radial-gradient(90% 70% at 85% 0%,#5a0f1f 0%,transparent 60%)}
+.hero h1{font:900 clamp(4.5rem,18vw,13rem)/.82 var(--display);letter-spacing:-.01em}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px var(--crimson)}
+.hero p{max-width:34rem;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.15rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero .note{margin-top:1.5rem;font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:3rem}
+.stats div{padding:1.25rem 1rem;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font:900 2.6rem/1 var(--display);color:var(--crimson)}
+.stats span{color:var(--muted);font-size:.9rem}
+
+/* sections */
+section{padding:4rem 0}
+h2{font:900 clamp(2rem,5vw,3rem)/1 var(--display);margin-bottom:.4rem}
+.sub{color:var(--muted);margin-bottom:1.75rem}
+.bar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.65rem .9rem;border-radius:6px;font:inherit;min-width:min(100%,260px)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--muted);font-size:.85rem;background:var(--panel)}
+tr:last-child td{border-bottom:0}
+td.rank{font:900 1.3rem var(--display);width:3.5rem;color:var(--muted)}
+tr.top1 td.rank{color:var(--gold)}
+tr.top1 td:nth-child(2){font-weight:700}
+.up{color:#5fd38d}.down{color:#ff6b7d}
+.empty{padding:1.5rem;color:var(--muted)}
+
+.matches,.news{display:grid;gap:.75rem}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem}
+.match .r{text-align:right}
+.match .win{font-weight:700;color:var(--text)}
+.match .lose{color:var(--muted)}
+.match .score{font:900 1.4rem var(--display);color:var(--crimson)}
+.post{background:var(--panel);border-left:4px solid var(--crimson);padding:1rem 1.25rem;border-radius:0 8px 8px 0}
+.post small{color:var(--muted)}
+.post h3{font-size:1.1rem;margin:.15rem 0}
+
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.partner{display:flex;align-items:center;gap:.8rem;padding:1rem;border:1px solid var(--line);border-radius:8px}
+.partner i{width:42px;height:42px;border-radius:50%;background:var(--crimson-deep);display:grid;place-items:center;font:700 .95rem var(--body);font-style:normal}
+.partner small{display:block;color:var(--muted)}
+
+.rules{display:grid;gap:.75rem}
+.rule{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:1rem;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.rule h3{font:700 1.05rem var(--body);color:var(--crimson)}
+.rule p{color:var(--muted)}
+@media(max-width:600px){.rule{grid-template-columns:1fr;gap:.25rem}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem;display:flex;flex-direction:column;gap:.5rem}
+.card h3{font:700 1.2rem var(--body)}
+.card p{color:var(--muted);flex:1}
+.card a{color:var(--crimson);font-weight:700}
+.card a:hover{text-decoration:underline}
+
+.cta{text-align:center;background:linear-gradient(135deg,var(--crimson-deep),#4a0a16);border-radius:12px;padding:3.5rem 1.5rem}
+.cta h2{font-size:clamp(2.2rem,6vw,3.8rem)}
+.cta p{margin:.5rem 0 1.5rem;color:#f0cfd3}
+.cta .btn{background:var(--text);color:var(--crimson-deep);border-color:var(--text)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a:hover{color:var(--text)}
+
+@media(max-width:600px){.match{grid-template-columns:1fr;text-align:center}.match .r{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">NEXEL<b>MC</b></a>
+    <a class="link" href="#leaderboard">Leaderboard</a>
+    <a class="link" href="#matches">Matches</a>
+    <a class="link" href="#updates">Updates</a>
+    <a class="link" href="#partners">Partners</a>
+    <a class="link" href="#rules">Rules</a>
+    <a class="link" href="#community">Community</a>
+    <a class="btn solid" href="/auth/login">Log in with Discord</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Season <span>Two</span></h1>
+    <p>Ranked BedWars with fair matches, a fresh ladder and a community that plays together. Every season starts at zero. Climb it again.</p>
+    <div class="actions">
+      <a class="btn solid" href="DISCORD_INVITE_URL">Join the Discord</a>
+      <a class="btn ghost" href="#leaderboard">See the rankings</a>
+      <a class="btn ghost" href="TOPGG_URL">Vote for the server</a>
+    </div>
+    <p class="note">Independent community project. Not affiliated with Mojang or Microsoft.</p>
+    <div class="stats">
+      <div><strong id="s-players">–</strong><span>Ranked players</span></div>
+      <div><strong id="s-matches">–</strong><span>Matches played</span></div>
+      <div><strong id="s-events">0</strong><span>Open events</span></div>
+      <div><strong>S2</strong><span>Current season</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="leaderboard">
+  <div class="wrap">
+    <h2>Ranked leaderboard</h2>
+    <p class="sub">Only matches recorded by the Nexel Ranked bot count.</p>
+    <div class="bar"><input type="search" id="search" placeholder="Search players" aria-label="Search players"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>#</th><th>Player</th><th>Rating</th><th>Record</th><th>Win rate</th><th>Streak</th></tr></thead>
+        <tbody id="lb"><tr><td colspan="6" class="empty">Loading players…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="matches">
+  <div class="wrap">
+    <h2>Recent results</h2>
+    <p class="sub">The latest completed ranked matches.</p>
+    <div class="matches" id="match-list"><div class="empty">Loading matches…</div></div>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="wrap">
+    <h2>Community updates</h2>
+    <p class="sub">Announcements from the staff team.</p>
+    <div class="news" id="news-list"><div class="empty">Loading updates…</div></div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <h2>Partners</h2>
+    <p class="sub">Communities and creators helping Nexel grow.</p>
+    <div class="partners">
+      <div class="partner"><i>M</i><div>Malisha Education<small>Community partner</small></div></div>
+      <div class="partner"><i>IC</i><div>Ice Client<small>Community partner</small></div></div>
+      <div class="partner"><i>V</i><div>Verdant Client<small>Community partner</small></div></div>
+      <div class="partner"><i>I</i><div>Insiders<small>Community partner</small></div></div>
+      <div class="partner"><i>K</i><div>Kaaam Castle<small>Community partner</small></div></div>
+      <div class="partner"><i>VZ</i><div>VZ Photos<small>Aviation photography</small></div></div>
+    </div>
+    <p style="margin-top:1rem"><a class="btn ghost" href="DISCORD_INVITE_URL">Become a partner</a></p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Rules</h2>
+    <p class="sub">The short version. The full rules are pinned in Discord and staff decisions are final.</p>
+    <div class="rules">
+      <div class="rule"><h3>Play fair</h3><p>No cheats, hacks, macros or unfair advantages. Anyone caught is banned from ranked.</p></div>
+      <div class="rule"><h3>No match fixing</h3><p>Don't throw games, boost accounts or trade wins. Results must be earned.</p></div>
+      <div class="rule"><h3>Respect everyone</h3><p>No harassment, hate speech or toxicity in matches or in Discord.</p></div>
+      <div class="rule"><h3>One account per player</h3><p>Alt accounts are not allowed in ranked queues.</p></div>
+      <div class="rule"><h3>Report issues properly</h3><p>Send disputes and screenshots to staff in Discord. Don't argue in public channels.</p></div>
+    </div>
+    <p style="margin-top:1.25rem"><a class="btn ghost" href="RULES_CHANNEL_URL">Read the full rules in Discord</a></p>
+  </div>
+</section>
+
+<section id="community">
+  <div class="wrap">
+    <h2>Get involved between games</h2>
+    <p class="sub">Casual activities, open to everyone. No tournament or prize event is scheduled right now.</p>
+    <div class="cards">
+      <div class="card"><h3>Clip of the week</h3><p>Share your best clutch, combo or cleanest BedWars moment.</p><a href="MEDIA_CHANNEL_URL">Post in #media</a></div>
+      <div class="card"><h3>Shape the next update</h3><p>Use /suggestion in Discord to send ideas and vote on feedback.</p><a href="SUGGESTIONS_URL">Open suggestions</a></div>
+      <div class="card"><h3>Find your squad</h3><p>Meet teammates, organise matches and take on the ladder.</p><a href="DISCORD_INVITE_URL">Join Discord</a></div>
+      <div class="card"><h3>Support Nexel</h3><p>Vote for the server and bot so more players find the community.</p><a href="TOPGG_URL">Vote for the server</a></div>
+      <div class="card"><h3>BedWars quizzes</h3><p>Answer quick questions and see who knows the game best.</p><a href="VOTE_CHANNEL_URL">Play in #vote</a></div>
+      <div class="card"><h3>Guess the map</h3><p>Post a screenshot or clue and challenge others to name the map.</p><a href="MEDIA_CHANNEL_URL">Play in #media</a></div>
+      <div class="card"><h3>Meme corner</h3><p>Drop your funniest BedWars memes and react to favourites.</p><a href="MEMES_CHANNEL_URL">Open #memes</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ready to queue up?</h2>
+      <p>Find teammates, challenge the ladder and start Season 2 on the right foot.</p>
+      <a class="btn" href="DISCORD_INVITE_URL">Join Nexel Ranked</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Independent community project. Not affiliated with Mojang or Microsoft.</span>
+    <span><a href="VOTE_CHANNEL_URL">Vote</a> &nbsp; <a href="TOPGG_URL">Server listing</a> &nbsp; <a href="DISCORD_INVITE_URL">Discord</a></span>
+  </div>
+</footer>
+
+<script>
+/* ---- CONFIG: point these at your bot's API. Leave empty to use the sample data below. ---- */
+const API = {
+  leaderboard: "",   // e.g. "/api/leaderboard"  -> [{name, rating, wins, losses, streak}]
+  matches: "",       // e.g. "/api/matches"      -> [{winner, loser, score}]
+  announcements: ""  // e.g. "/api/announcements"-> [{title, body, date}]
+};
+
+const SAMPLE = {
+  leaderboard: [
+    {name:"CrimsonFox",rating:1840,wins:42,losses:11,streak:6},
+    {name:"BedBreaker",rating:1795,wins:38,losses:14,streak:3},
+    {name:"Voidwalker",rating:1730,wins:35,losses:16,streak:-2},
+    {name:"Pixelade",rating:1688,wins:30,losses:18,streak:1},
+    {name:"NightOwl",rating:1642,wins:27,losses:19,streak:-1}
+  ],
+  matches: [
+    {winner:"CrimsonFox",loser:"NightOwl",score:"1 – 0"},
+    {winner:"BedBreaker",loser:"Pixelade",score:"1 – 0"},
+    {winner:"Voidwalker",loser:"CrimsonFox",score:"1 – 0"}
+  ],
+  announcements: [
+    {title:"Season 2 is live",body:"Ratings have been reset. Queue up and start climbing.",date:"Season 2"}
+  ]
+};
+
+async function load(key){
+  if(!API[key]) return SAMPLE[key];
+  try{
+    const r = await fetch(API[key]);
+    if(!r.ok) throw new Error(r.status);
+    return await r.json();
+  }catch(e){ return null; }
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let players = [];
+function renderBoard(list){
+  const tb = document.getElementById("lb");
+  if(!list.length){ tb.innerHTML = '<tr><td colspan="6" class="empty">No players found.</td></tr>'; return; }
+  tb.innerHTML = list.map((p,i)=>{
+    const total = p.wins + p.losses, wr = total ? Math.round(p.wins/total*100) : 0;
+    const st = p.streak>0 ? `<span class="up">W${p.streak}</span>` : p.streak<0 ? `<span class="down">L${-p.streak}</span>` : "–";
+    return `<tr class="${i===0?'top1':''}"><td class="rank">${players.indexOf(p)+1}</td><td>${esc(p.name)}</td><td>${p.rating}</td><td>${p.wins}W – ${p.losses}L</td><td>${wr}%</td><td>${st}</td></tr>`;
+  }).join("");
+}
+
+(async()=>{
+  const [lb, mt, an] = await Promise.all([load("leaderboard"), load("matches"), load("announcements")]);
+
+  if(lb){
+    players = lb.slice().sort((a,b)=>b.rating-a.rating);
+    renderBoard(players);
+    document.getElementById("s-players").textContent = players.length;
+    document.getElementById("s-matches").textContent = Math.round(players.reduce((n,p)=>n+p.wins+p.losses,0)/2);
+  } else {
+    document.getElementById("lb").innerHTML = '<tr><td colspan="6" class="empty">Could not load the leaderboard. Try again in a moment.</td></tr>';
+  }
+
+  document.getElementById("match-list").innerHTML = mt
+    ? (mt.length ? mt.map(m=>`<div class="match"><span class="win">${esc(m.winner)}</span><span class="score">${esc(m.score)}</span><span class="r lose">${esc(m.loser)}</span></div>`).join("") : '<div class="empty">No matches yet this season.</div>')
+    : '<div class="empty">Could not load matches.</div>';
+
+  document.getElementById("news-list").innerHTML = an
+    ? (an.length ? an.map(a=>`<article class="post"><small>${esc(a.date||"")}</small><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></article>`).join("") : '<div class="empty">No announcements yet.</div>')
+    : '<div class="empty">Could not load updates.</div>';
+})();
+
+document.getElementById("search").addEventListener("input", e=>{
+  const q = e.target.value.trim().toLowerCase();
+  renderBoard(players.filter(p=>p.name.toLowerCase().includes(q)));
+});
+</script>
+</body>
+</html>
